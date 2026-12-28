@@ -1,0 +1,149 @@
+{
+  "name": "Validate AI output against JSON Schema with SwarmSupply",
+  "nodes": [
+    {
+      "id": "5a8b843a-7654-4073-96f6-7553a2c1206d",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "278bb053-0211-4fb1-9916-3d5e261ceb4b",
+      "name": "Validate AI output against JSON Schema",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/json-schema-preflight",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"quantity\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      }\n    },\n    \"required\": [\n      \"quantity\"\n    ],\n    \"additionalProperties\": false\n  },\n  \"value\": {\n    \"quantity\": 0\n  }\n}",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ec75edc9-b68a-43d8-9ed4-4c7cea6ff90f",
+      "name": "Checks passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "218a6429-d688-4ad4-bc7d-0da5f91ab754",
+              "leftValue": "={{ $json.schemaValid === true && $json.valid === true && $json.truncated === false }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aaf8e4be-63dc-4d39-8998-b2a488e80118",
+      "name": "Schema checks passed",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        820,
+        -110
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "43334a62-3baf-478b-82c8-2e7ab4e940e5",
+      "name": "Review JSON errors",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        820,
+        110
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Validate AI output against JSON Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate AI output against JSON Schema": {
+      "main": [
+        [
+          {
+            "node": "Checks passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks passed?": {
+      "main": [
+        [
+          {
+            "node": "Schema checks passed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review JSON errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

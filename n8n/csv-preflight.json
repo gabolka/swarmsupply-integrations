@@ -1,0 +1,149 @@
+{
+  "name": "Validate CSV orders before import with SwarmSupply",
+  "nodes": [
+    {
+      "id": "c981f187-4e9c-4472-9cd3-4e82297281f2",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "862354a3-9fbf-4166-9be6-047216ffc553",
+      "name": "Validate CSV orders before import",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/csv-preflight",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"csv\": \"order,sku,qty\\n1,A,2\\n1,A,\",\n  \"requiredColumns\": [\n    \"qty\"\n  ],\n  \"keyColumns\": [\n    \"order\",\n    \"sku\"\n  ]\n}",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "1a04b2ec-e399-440c-a486-47112b7a0b9c",
+      "name": "Checks passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "be2046a6-0597-4f73-818b-d5c51ff34638",
+              "leftValue": "={{ $json.status === 'valid' && $json.scanComplete === true && $json.issuesTruncated === false }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "02a1e7a9-f752-4cde-95d2-293d87300d82",
+      "name": "CSV checks passed",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        820,
+        -110
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d98d671f-e281-4b42-8339-3da4bfd0c142",
+      "name": "Review CSV issues",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        820,
+        110
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Validate CSV orders before import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate CSV orders before import": {
+      "main": [
+        [
+          {
+            "node": "Checks passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks passed?": {
+      "main": [
+        [
+          {
+            "node": "CSV checks passed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review CSV issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

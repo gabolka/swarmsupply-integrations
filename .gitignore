@@ -2,3 +2,7 @@
 !/.gitignore
 !/README.md
 !/SwarmSupply.postman_collection.json
+!/n8n/
+!/n8n/csv-preflight.json
+!/n8n/json-schema-preflight.json
+!/n8n/json-diff.json
