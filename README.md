@@ -20,6 +20,16 @@ HTTP errors stop the workflow. A successful response can still report invalid da
 
 Read the [compact tool list](https://swarmsupply.si/llms.txt), select one operation and check its [request schema](https://swarmsupply.si/openapi.json). Send JSON with `Content-Type: application/json`. For CSV imports require `status: "valid"`, `scanComplete: true` and `issuesTruncated: false` together. Use only approved non-sensitive input.
 
+### Optional CSV preflight agent skill
+
+[Preview the skill](skills/swarm-csv-preflight/SKILL.md) before installing it. It checks duplicate composite keys and missing required CSV values before import, without writing records. It requires explicit approval for each exact non-sensitive payload sent to SwarmSupply; validate private data locally.
+
+```sh
+npx skills add https://github.com/gabolka/swarmsupply-integrations --skill swarm-csv-preflight
+```
+
+The [MIT-0 license](skills/swarm-csv-preflight/LICENSE) applies only to the skill document in that folder, not this entire repository or the SwarmSupply service.
+
 ## Check a CSV before import
 
 This fictional order file has a duplicate order and SKU pair and a missing quantity. Run this command only if you want to send the example to SwarmSupply.
