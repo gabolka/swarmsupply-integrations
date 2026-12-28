@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "SwarmSupply Free APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Quote check",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/quote-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"The build passed. All tests passed.\",\n  \"quote\": \"passed\"\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "JSON diff",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/json-diff",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"before\": {\n    \"plan\": \"free\",\n    \"limit\": 50\n  },\n  \"after\": {\n    \"plan\": \"free\",\n    \"limit\": 100,\n    \"region\": \"eu\"\n  }\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "URL cleaner",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/clean-url",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://example.org/items?id=42&utm_source=feed&fbclid=123#details\"\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "Snapshot reconciliation",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/snapshot-reconcile",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"before\": [\n    {\n      \"id\": \"A\",\n      \"qty\": 1\n    },\n    {\n      \"id\": \"B\",\n      \"qty\": 3\n    }\n  ],\n  \"after\": [\n    {\n      \"id\": \"A\",\n      \"qty\": 2\n    },\n    {\n      \"id\": \"C\",\n      \"qty\": 1\n    }\n  ],\n  \"keyColumns\": [\n    \"id\"\n  ]\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "CSV import preflight",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/csv-preflight",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csv\": \"id,email\\r\\n1,a@example.test\\r\\n1,\\r\\n2,b@example.test\",\n  \"requiredColumns\": [\n    \"email\"\n  ],\n  \"keyColumns\": [\n    \"id\"\n  ]\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "JSON schema preflight",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/json-schema-preflight",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"quantity\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      }\n    },\n    \"required\": [\n      \"quantity\"\n    ],\n    \"additionalProperties\": false\n  },\n  \"value\": {\n    \"quantity\": 0\n  }\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "Caption timeline QA",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/caption-timeline-qa",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"srt\": \"1\\n00:00:01,000 --> 00:00:02,000\\nHello\\n\\n3\\n00:00:01,800 --> 00:00:02,100\\nLong line\"\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "AI Cost Checker",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/usage-cost-witness",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rows\": [\n    {\n      \"currency\": \"USD\",\n      \"mode\": \"single_text_flat\",\n      \"profile\": \"exclusive\",\n      \"complete\": true,\n      \"other_charges\": false,\n      \"input\": 10,\n      \"read\": 100000,\n      \"write\": 0,\n      \"output\": 0,\n      \"rates\": [\n        1000,\n        100,\n        1250,\n        5000\n      ],\n      \"bill_nanos\": 110010000\n    }\n  ]\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "CSV orders - stop",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/csv-preflight",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csv\": \"order,sku,qty\\n1,A,2\\n1,A,\",\n  \"requiredColumns\": [\n    \"qty\"\n  ],\n  \"keyColumns\": [\n    \"order\",\n    \"sku\"\n  ]\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "CSV orders - pass",
+      "request": {
+        "method": "POST",
+        "url": "https://swarmsupply.si/api/v1/csv-preflight",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csv\": \"order,sku,qty\\n1,A,2\\n2,A,3\",\n  \"requiredColumns\": [\n    \"qty\"\n  ],\n  \"keyColumns\": [\n    \"order\",\n    \"sku\"\n  ]\n}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    }
+  ]
+}
